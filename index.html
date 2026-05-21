@@ -1,0 +1,535 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Indian Pincode Lookup</title>
+<style>
+  :root {
+    --bg: #f5f6fb;
+    --bg-grad: radial-gradient(1200px 600px at -10% -20%, #e0e7ff 0%, transparent 60%),
+                radial-gradient(1000px 500px at 110% 10%, #dbeafe 0%, transparent 55%),
+                linear-gradient(180deg, #f8fafc 0%, #eef2ff 100%);
+    --panel: #ffffff;
+    --panel-2: #f8fafc;
+    --panel-3: #f1f5f9;
+    --text: #0b1220;
+    --text-2: #1e293b;
+    --muted: #64748b;
+    --muted-2: #94a3b8;
+    --accent: #4f46e5;
+    --accent-2: #6366f1;
+    --accent-hover: #4338ca;
+    --accent-soft: #eef2ff;
+    --accent-grad: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #ec4899 100%);
+    --accent-grad-btn: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+    --border: #e6e8f0;
+    --border-strong: #d1d5db;
+    --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+    --shadow-md: 0 4px 6px -1px rgba(15, 23, 42, 0.05), 0 2px 4px -2px rgba(15, 23, 42, 0.04);
+    --shadow-lg: 0 10px 25px -10px rgba(79, 70, 229, 0.18), 0 4px 12px -4px rgba(15, 23, 42, 0.06);
+    --shadow-xl: 0 25px 50px -15px rgba(79, 70, 229, 0.25), 0 10px 20px -8px rgba(15, 23, 42, 0.08);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Inter", Roboto, sans-serif;
+    background: var(--bg);
+    background-image: var(--bg-grad);
+    background-attachment: fixed;
+    color: var(--text);
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+  }
+  header {
+    padding: 28px 32px 24px;
+    background: transparent;
+  }
+  .header-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .logo {
+    width: 42px;
+    height: 42px;
+    border-radius: 11px;
+    background: var(--accent-grad);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-weight: 700;
+    font-size: 18px;
+    box-shadow: 0 8px 20px -6px rgba(99, 102, 241, 0.5);
+    flex-shrink: 0;
+  }
+  h1 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+    color: var(--text);
+  }
+  .sub { color: var(--muted); font-size: 13px; margin-top: 2px; }
+  main { padding: 8px 32px 56px; max-width: 1200px; margin: 0 auto; }
+
+  .search-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: var(--shadow-lg);
+    margin-bottom: 24px;
+    position: relative;
+    overflow: hidden;
+  }
+  .search-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--accent-grad);
+  }
+  .search {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .input-wrap { flex: 1; min-width: 220px; position: relative; }
+  .input-wrap::before {
+    content: '';
+    position: absolute;
+    left: 16px; top: 50%;
+    width: 16px; height: 16px;
+    margin-top: -8px;
+    background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><circle cx='11' cy='11' r='7'/><line x1='21' y1='21' x2='16.65' y2='16.65'/></svg>") no-repeat center / contain;
+    pointer-events: none;
+  }
+  input[type=text] {
+    width: 100%;
+    background: var(--panel-2);
+    color: var(--text);
+    border: 1.5px solid var(--border);
+    padding: 14px 16px 14px 42px;
+    font-size: 16px;
+    border-radius: 10px;
+    letter-spacing: 3px;
+    font-family: "SF Mono", Menlo, Consolas, monospace;
+    transition: all 0.18s ease;
+    font-weight: 500;
+  }
+  input[type=text]::placeholder { letter-spacing: normal; color: var(--muted-2); font-weight: 400; }
+  input[type=text]:focus {
+    outline: none;
+    background: var(--panel);
+    border-color: var(--accent);
+    box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.12);
+  }
+  button {
+    padding: 14px 28px;
+    background: var(--accent-grad-btn);
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    font-size: 14.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.12s ease, box-shadow 0.18s ease;
+    box-shadow: 0 6px 16px -6px rgba(79, 70, 229, 0.55);
+    letter-spacing: 0.2px;
+  }
+  button:hover { transform: translateY(-1px); box-shadow: 0 10px 22px -6px rgba(79, 70, 229, 0.6); }
+  button:active { transform: translateY(0); }
+  button:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+  .hint { color: var(--muted); font-size: 13px; margin-top: 14px; display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; }
+  .hint .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    font-size: 12px;
+    color: var(--text-2);
+    cursor: pointer;
+    transition: all 0.12s;
+  }
+  .hint .chip:hover { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+  .hint .chip code { font-family: "SF Mono", Menlo, Consolas, monospace; font-weight: 600; }
+
+  .status { padding: 12px 16px; border-radius: 10px; margin-bottom: 20px; font-size: 14px; border: 1px solid; display: flex; align-items: center; gap: 10px; }
+  .status.err { background: #fef2f2; color: #991b1b; border-color: #fecaca; }
+  .status.info { background: var(--accent-soft); color: var(--accent-hover); border-color: #c7d2fe; }
+
+  .layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+  @media (max-width: 900px) { .layout { grid-template-columns: 1fr; } }
+
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: var(--shadow-md);
+    transition: box-shadow 0.2s;
+  }
+  .card:hover { box-shadow: var(--shadow-lg); }
+  .card-head {
+    padding: 14px 20px;
+    border-bottom: 1px solid var(--border);
+    background: var(--panel);
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 1.1px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .card-head .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent-grad); }
+
+  .summary { padding: 24px; }
+  .summary .big {
+    font-size: 38px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    font-family: "SF Mono", Menlo, Consolas, monospace;
+    background: var(--accent-grad);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    line-height: 1.1;
+  }
+  .summary .meta { color: var(--muted); margin-top: 10px; font-size: 14px; }
+  .summary .meta b { color: var(--text-2); font-weight: 600; }
+
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-top: 20px;
+  }
+  .stat {
+    background: linear-gradient(180deg, var(--panel-2), var(--panel));
+    padding: 14px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+  .stat::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px; height: 100%;
+    background: var(--accent-grad);
+    opacity: 0.8;
+  }
+  .stat .k { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.8px; font-weight: 700; }
+  .stat .v { font-size: 22px; font-weight: 700; margin-top: 4px; color: var(--text); letter-spacing: -0.3px; }
+
+  .offices { padding: 6px 0; max-height: 460px; overflow-y: auto; }
+  .office {
+    padding: 14px 20px;
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+    transition: all 0.12s ease;
+    border-left: 3px solid transparent;
+    position: relative;
+  }
+  .office:last-child { border-bottom: none; }
+  .office:hover { background: var(--panel-2); }
+  .office.active {
+    background: var(--accent-soft);
+    border-left-color: var(--accent);
+  }
+  .office.active .name { color: var(--accent-hover); }
+  .office .name { font-weight: 600; font-size: 14.5px; color: var(--text); letter-spacing: -0.1px; }
+  .office .info { color: var(--muted); font-size: 12.5px; margin-top: 6px; display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+    border: 1px solid transparent;
+  }
+  .pill.bo { background: #eef2ff; color: #4338ca; border-color: #c7d2fe; }
+  .pill.po { background: #ecfdf5; color: #047857; border-color: #a7f3d0; }
+  .pill.ho { background: #fff7ed; color: #c2410c; border-color: #fed7aa; }
+  .pill.deliver { background: #ecfdf5; color: #047857; border-color: #a7f3d0; }
+  .pill.nondeliver { background: #f1f5f9; color: #475569; border-color: #e2e8f0; }
+  .pill.nogps { background: #fffbeb; color: #92400e; border-color: #fde68a; }
+
+  .map-wrap { padding: 0; }
+  .map-wrap iframe {
+    width: 100%;
+    height: 520px;
+    border: 0;
+    display: block;
+    background: var(--panel-2);
+  }
+  .map-placeholder {
+    height: 520px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--muted);
+    text-align: center;
+    padding: 20px;
+    background: linear-gradient(180deg, var(--panel-2), var(--panel));
+  }
+  .actions {
+    padding: 14px 20px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-wrap: wrap;
+    background: var(--panel-2);
+  }
+  .actions a {
+    color: var(--accent-hover);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 7px 14px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--panel);
+    transition: all 0.12s;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .actions a:hover { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+  .actions .coord {
+    color: var(--muted);
+    font-size: 12px;
+    font-family: "SF Mono", Menlo, Consolas, monospace;
+    margin-left: auto;
+    background: var(--panel);
+    padding: 6px 10px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+  }
+  .empty { color: var(--muted); padding: 40px; text-align: center; }
+
+  /* scrollbar */
+  .offices::-webkit-scrollbar { width: 8px; }
+  .offices::-webkit-scrollbar-track { background: transparent; }
+  .offices::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+  .offices::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+  /* subtle entrance */
+  .card { animation: fadeUp 0.35s ease both; }
+  .card:nth-child(2) { animation-delay: 0.05s; }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <div class="logo">IN</div>
+    <div>
+      <h1>Indian Pincode Directory</h1>
+      <div class="sub">All-India postal lookup &middot; 19,586 pincodes &middot; 165,627 post offices</div>
+    </div>
+  </div>
+</header>
+<main>
+  <div class="search-card">
+    <div class="search">
+      <div class="input-wrap">
+        <input id="pin" type="text" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" placeholder="Enter 6-digit pincode (e.g. 110001)" autofocus />
+      </div>
+      <button id="go">Lookup</button>
+    </div>
+    <div class="hint">
+      <span>Try:</span>
+      <span class="chip" data-pin="110001"><code>110001</code> Delhi</span>
+      <span class="chip" data-pin="400001"><code>400001</code> Mumbai</span>
+      <span class="chip" data-pin="560001"><code>560001</code> Bangalore</span>
+      <span class="chip" data-pin="700001"><code>700001</code> Kolkata</span>
+      <span class="chip" data-pin="122015"><code>122015</code> Gurugram</span>
+    </div>
+  </div>
+
+  <div id="status"></div>
+  <div id="results"></div>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+const pinInput = $('pin');
+const goBtn = $('go');
+const statusEl = $('status');
+const resultsEl = $('results');
+
+let currentOffices = [];
+let activeIdx = 0;
+
+function setStatus(msg, type) {
+  if (!msg) { statusEl.innerHTML = ''; return; }
+  statusEl.innerHTML = `<div class="status ${type || 'info'}">${msg}</div>`;
+}
+
+function pill(text, cls) { return `<span class="pill ${cls}">${text}</span>`; }
+
+function officeTypePill(t) {
+  const map = { BO: 'bo', PO: 'po', HO: 'ho' };
+  return pill(t, map[t] || 'bo');
+}
+
+function render(pin, offices) {
+  currentOffices = offices;
+  activeIdx = offices.findIndex(o => o.latitude && o.longitude);
+  if (activeIdx < 0) activeIdx = 0;
+
+  const first = offices[0];
+  const withGps = offices.filter(o => o.latitude && o.longitude).length;
+  const delivered = offices.filter(o => o.delivery === 'Delivery').length;
+
+  const officeList = offices.map((o, i) => `
+    <div class="office ${i === activeIdx ? 'active' : ''}" data-idx="${i}">
+      <div class="name">${o.officename}</div>
+      <div class="info">
+        ${officeTypePill(o.officetype)}
+        ${o.delivery === 'Delivery' ? pill('Delivery', 'deliver') : pill('Non-Delivery', 'nondeliver')}
+        ${(!o.latitude || !o.longitude) ? pill('No GPS', 'nogps') : ''}
+        ${o.divisionname} &middot; ${o.regionname}
+      </div>
+    </div>
+  `).join('');
+
+  resultsEl.innerHTML = `
+    <div class="layout">
+      <div>
+        <div class="card">
+          <div class="card-head"><span class="dot"></span>Pincode</div>
+          <div class="summary">
+            <div class="big">${pin}</div>
+            <div class="meta"><b>${first.district}, ${first.statename}</b> &middot; ${first.circlename}</div>
+            <div class="stats">
+              <div class="stat"><div class="k">Post Offices</div><div class="v">${offices.length}</div></div>
+              <div class="stat"><div class="k">Delivery</div><div class="v">${delivered}</div></div>
+              <div class="stat"><div class="k">With GPS</div><div class="v">${withGps}</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="card" style="margin-top: 20px;">
+          <div class="card-head"><span class="dot"></span>Post Offices <span style="text-transform: none; letter-spacing: 0; font-weight: 500; color: var(--muted-2); margin-left: 4px;">— click to view on map</span></div>
+          <div class="offices" id="officeList">${officeList}</div>
+        </div>
+      </div>
+      <div>
+        <div class="card map-wrap">
+          <div class="card-head"><span class="dot"></span>Location</div>
+          <div id="mapBox"></div>
+          <div class="actions" id="mapActions"></div>
+        </div>
+      </div>
+    </div>
+  `;
+
+  $('officeList').addEventListener('click', e => {
+    const row = e.target.closest('.office');
+    if (!row) return;
+    activeIdx = parseInt(row.dataset.idx, 10);
+    document.querySelectorAll('.office').forEach((el, i) => el.classList.toggle('active', i === activeIdx));
+    drawMap();
+  });
+
+  drawMap();
+}
+
+function drawMap() {
+  const o = currentOffices[activeIdx];
+  const mapBox = $('mapBox');
+  const actions = $('mapActions');
+  if (!o) { mapBox.innerHTML = ''; actions.innerHTML = ''; return; }
+
+  if (o.latitude && o.longitude) {
+    const q = `${o.latitude},${o.longitude}`;
+    const label = encodeURIComponent(o.officename);
+    mapBox.innerHTML = `<iframe loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+      src="https://maps.google.com/maps?q=${q}&z=15&output=embed"></iframe>`;
+    actions.innerHTML = `
+      <a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${q}">Open in Google Maps</a>
+      <a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${q}">Directions</a>
+      <span class="coord">${o.latitude}, ${o.longitude}</span>
+    `;
+  } else {
+    const q = encodeURIComponent(`${o.officename}, ${o.district}, ${o.statename}, India`);
+    mapBox.innerHTML = `
+      <div class="map-placeholder">
+        <div>
+          <div style="font-weight: 500; color: var(--text); margin-bottom: 6px;">No GPS coordinates available</div>
+          <div style="font-size: 13px; margin-bottom: 14px;">Search by address instead</div>
+          <a style="display: inline-block; padding: 8px 16px; background: var(--accent); color: #fff; border-radius: 6px; text-decoration: none; font-size: 13px; font-weight: 500;"
+             target="_blank" rel="noopener"
+             href="https://www.google.com/maps/search/?api=1&query=${q}">Open in Google Maps</a>
+        </div>
+      </div>`;
+    actions.innerHTML = '';
+  }
+}
+
+async function lookup() {
+  const pin = pinInput.value.trim();
+  if (!/^\d{6}$/.test(pin)) {
+    setStatus('Please enter a valid 6-digit pincode.', 'err');
+    resultsEl.innerHTML = '';
+    return;
+  }
+  setStatus('Looking up ' + pin + '...', 'info');
+  resultsEl.innerHTML = '';
+  try {
+    const res = await fetch(`data/${pin}.json`, { cache: 'force-cache' });
+    if (!res.ok) {
+      if (res.status === 404) {
+        setStatus(`Pincode <b>${pin}</b> not found in directory.`, 'err');
+      } else {
+        setStatus(`Lookup failed (HTTP ${res.status}). If the page was opened by double-clicking the file, serve it via a local web server (see README).`, 'err');
+      }
+      return;
+    }
+    const offices = await res.json();
+    if (!offices.length) { setStatus(`No offices found for ${pin}.`, 'err'); return; }
+    setStatus(null);
+    render(pin, offices);
+  } catch (err) {
+    setStatus(`Network error: ${err.message}. If the page was opened by double-clicking, you must serve it via a local web server.`, 'err');
+  }
+}
+
+goBtn.addEventListener('click', lookup);
+pinInput.addEventListener('keydown', e => { if (e.key === 'Enter') lookup(); });
+pinInput.addEventListener('input', () => {
+  pinInput.value = pinInput.value.replace(/\D/g, '').slice(0, 6);
+});
+document.querySelectorAll('.hint .chip').forEach(chip => {
+  chip.addEventListener('click', () => {
+    pinInput.value = chip.dataset.pin;
+    lookup();
+  });
+});
+</script>
+</body>
+</html>

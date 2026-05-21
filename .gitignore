@@ -1,0 +1,17 @@
+# Source dataset (72 MB) — re-download from data.gov.in if you need to re-split
+pincodes.json
+
+# Node
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+*.swp
